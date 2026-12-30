@@ -1,5 +1,7 @@
 name: Publish FORMA
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +23,7 @@ jobs:
           node-version: 22.22.1
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build -- --base=/forma/
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: dist

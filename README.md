@@ -10,6 +10,6 @@
 
 ## GitHub Pages
 
-В сборке используются относительные пути. После загрузки в отдельный репозиторий выберите GitHub Actions в Settings → Pages → Source. В Actions выберите Publish FORMA → Run workflow для ветки main. Публикация запускается вручную.
+Публикация запускается автоматически при отправке коммитов в main. В GitHub Pages выбран источник GitHub Actions. Для повторного запуска используйте Actions → Publish FORMA → Run workflow. Сборка для Pages использует команду `npm run build -- --base=/forma/`. Локальная сборка сохраняет относительные пути.
 
 Ссылки на демо и контакты находятся в `src/main.tsx`. Превью в `public` сняты с демосайтов. Шрифты поставляются локально через Fontsource.
