@@ -125,10 +125,13 @@ export default function Liquid() {
     const hero = host.current!.parentElement!
     let visible = true
     const update = () => setActive(visible && !document.hidden)
-    const obs = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      update()
-    })
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.01
+        update()
+      },
+      { threshold: 0.01 },
+    )
     obs.observe(hero)
     const move = (e: PointerEvent) => {
       pointer.x = (e.clientX / innerWidth) * 2 - 1
